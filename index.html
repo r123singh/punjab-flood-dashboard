@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab Flood Monitoring Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <h1>🌊 Punjab Flood Monitoring Dashboard</h1>
+            <div class="last-updated"> Last updated at 10:00:00 AM IST 05-09-2025</div>
+            <div class="header-controls">
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                    <span id="theme-icon">🌙</span> Dark Mode
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="filters" role="search" aria-label="Data filters">
+        <div class="filters-content">
+            <div class="filter-group">
+                <label for="district-filter">District:</label>
+                <select id="district-filter" onchange="applyFilters()">
+                    <option value="">All Districts</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="severity-filter">Severity:</label>
+                <select id="severity-filter" onchange="applyFilters()">
+                    <option value="">All Severities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="area-filter">Area Affected:</label>
+                <select id="area-filter" onchange="applyFilters()">
+                    <option value="">All Areas</option>
+                    <option value="high">High (>100 km²)</option>
+                    <option value="medium">Medium (50-100 km²)</option>
+                    <option value="low">Low (<50 km²)</option>
+                </select>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard" role="main">
+        <div class="dashboard-grid">
+            <!-- Grid 1: Interactive Map -->
+            <div class="grid-item map-container" role="img"
+                aria-label="Interactive map of Punjab districts showing flood severity">
+                <h2 class="map-title">Punjab Districts - Flood Severity Map</h2>
+                <div id="map-loading" class="loading">
+                    <div class="spinner"></div>
+                    Loading map...
+                </div>
+                <svg id="punjab-map" class="svg-map" style="display: none;" viewBox="0 0 400 300">
+                    <!-- Simplified SVG map of Punjab districts -->
+                    <g id="districts">
+                        <!-- Amritsar -->
+                        <path class="district" data-district="Amritsar" d="M50 80 L120 80 L120 140 L50 140 Z" />
+                        <text x="85" y="115" text-anchor="middle" font-size="10" fill="white">Amritsar</text>
+
+                        <!-- Gurdaspur -->
+                        <path class="district" data-district="Gurdaspur" d="M120 40 L200 40 L200 100 L120 100 Z" />
+                        <text x="160" y="75" text-anchor="middle" font-size="10" fill="white">Gurdaspur</text>
+
+                        <!-- Pathankot -->
+                        <path class="district" data-district="Pathankot" d="M200 20 L280 20 L280 80 L200 80 Z" />
+                        <text x="240" y="55" text-anchor="middle" font-size="10" fill="white">Pathankot</text>
+
+                        <!-- Tarn Taran -->
+                        <path class="district" data-district="Tarn Taran" d="M50 140 L120 140 L120 200 L50 200 Z" />
+                        <text x="85" y="175" text-anchor="middle" font-size="10" fill="white">Tarn Taran</text>
+
+                        <!-- Faridkot -->
+                        <path class="district" data-district="Faridkot" d="M120 140 L200 140 L200 200 L120 200 Z" />
+                        <text x="160" y="175" text-anchor="middle" font-size="10" fill="white">Faridkot</text>
+
+                        <!-- Ludhiana -->
+                        <path class="district" data-district="Ludhiana" d="M200 100 L280 100 L280 160 L200 160 Z" />
+                        <text x="240" y="135" text-anchor="middle" font-size="10" fill="white">Ludhiana</text>
+
+                        <!-- Jalandhar -->
+                        <path class="district" data-district="Jalandhar" d="M200 160 L280 160 L280 220 L200 220 Z" />
+                        <text x="240" y="195" text-anchor="middle" font-size="10" fill="white">Jalandhar</text>
+
+                        <!-- Patiala -->
+                        <path class="district" data-district="Patiala" d="M280 120 L360 120 L360 180 L280 180 Z" />
+                        <text x="320" y="155" text-anchor="middle" font-size="10" fill="white">Patiala</text>
+
+                        <!-- Bathinda -->
+                        <path class="district" data-district="Bathinda" d="M120 200 L200 200 L200 260 L120 260 Z" />
+                        <text x="160" y="235" text-anchor="middle" font-size="10" fill="white">Bathinda</text>
+
+                        <!-- Moga -->
+                        <path class="district" data-district="Moga" d="M200 220 L280 220 L280 280 L200 280 Z" />
+                        <text x="240" y="255" text-anchor="middle" font-size="10" fill="white">Moga</text>
+                    </g>
+                </svg>
+                <div id="tooltip" class="tooltip"></div>
+            </div>
+            <!-- Grid 9: Heatmap Legend -->
+            <div class="grid-item heatmap-legend-container">
+                <h3>🌡️ Flood Severity Heatmap</h3>
+                <div id="heatmap-legend" class="heatmap-legend" style="display: none;">
+                    <div class="legend-section">
+                        <span class="legend-label">High Severity</span>
+                        <div class="legend-colors">
+                            <div class="legend-color intensity-1" title="Lowest intensity"></div>
+                            <div class="legend-color intensity-5" title="Medium intensity"></div>
+                            <div class="legend-color intensity-9" title="Highest intensity"></div>
+                        </div>
+                    </div>
+                    <div class="legend-section">
+                        <span class="legend-label">Medium Severity</span>
+                        <div class="legend-colors">
+                            <div class="legend-color intensity-1" title="Lowest intensity"></div>
+                            <div class="legend-color intensity-5" title="Medium intensity"></div>
+                            <div class="legend-color intensity-9" title="Highest intensity"></div>
+                        </div>
+                    </div>
+                    <div class="legend-section">
+                        <span class="legend-label">Low Severity</span>
+                        <div class="legend-colors">
+                            <div class="legend-color intensity-1" title="Lowest intensity"></div>
+                            <div class="legend-color intensity-5" title="Medium intensity"></div>
+                            <div class="legend-color intensity-9" title="Highest intensity"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-table-container"
+                    style="max-height: 220px; overflow-y: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-top: 0.5rem;">
+                    <table class="village-list-table"
+                        style="width: 100%; border-collapse: collapse; background: var(--card-bg, #fff); font-size: 0.88em;">
+                        <thead
+                            style="position: sticky; top: 0; background: var(--primary-color, #3182ce); color: #fff;">
+                            <tr>
+                                <th style="width: 35%;">District</th>
+                                <th>Village Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Amritsar</td>
+                                <td>
+                                    <div style="padding: 0.2em 0;">
+                                        <strong>Chak-10</strong><br>
+                                        <span style="color: #888;">Water Level:</span> 10&nbsp;m<br>
+                                        <span style="color: #888;">Risk:</span>
+                                        <span
+                                            style="display: inline-block; background: #e53e3e; color: #fff; border-radius: 12px; padding: 0.1em 0.7em; font-weight: 600; font-size: 0.95em;">High</span><br>
+                                        <span style="color: #888;">Main Crop:</span> Wheat<br>
+                                        <span style="color: #888;">Crop Area:</span> 1000 acres<br>
+                                        <span style="color: #888;">Population:</span> 10,000
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Gurdaspur</td>
+                                <td>
+                                    <div style="padding: 0.2em 0;">
+                                        <strong>Rampur</strong><br>
+                                        <span style="color: #888;">Water Level:</span> 8.5&nbsp;m<br>
+                                        <span style="color: #888;">Risk:</span>
+                                        <span
+                                            style="display: inline-block; background: #f6ad55; color: #fff; border-radius: 12px; padding: 0.1em 0.7em; font-weight: 600; font-size: 0.95em;">Medium</span><br>
+                                        <span style="color: #888;">Main Crop:</span> Rice<br>
+                                        <span style="color: #888;">Crop Area:</span> 700 acres<br>
+                                        <span style="color: #888;">Population:</span> 7,500
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jalandhar</td>
+                                <td>
+                                    <div style="padding: 0.2em 0;">
+                                        <strong>Bhullar</strong><br>
+                                        <span style="color: #888;">Water Level:</span> 6.2&nbsp;m<br>
+                                        <span style="color: #888;">Risk:</span>
+                                        <span
+                                            style="display: inline-block; background: #38a169; color: #fff; border-radius: 12px; padding: 0.1em 0.7em; font-weight: 600; font-size: 0.95em;">Low</span><br>
+                                        <span style="color: #888;">Main Crop:</span> Maize<br>
+                                        <span style="color: #888;">Crop Area:</span> 400 acres<br>
+                                        <span style="color: #888;">Population:</span> 4,200
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Ludhiana</td>
+                                <td>
+                                    <div style="padding: 0.2em 0;">
+                                        <strong>Singhpur</strong><br>
+                                        <span style="color: #888;">Water Level:</span> 7.8&nbsp;m<br>
+                                        <span style="color: #888;">Risk:</span>
+                                        <span
+                                            style="display: inline-block; background: #e53e3e; color: #fff; border-radius: 12px; padding: 0.1em 0.7em; font-weight: 600; font-size: 0.95em;">High</span><br>
+                                        <span style="color: #888;">Main Crop:</span> Sugarcane<br>
+                                        <span style="color: #888;">Crop Area:</span> 850 acres<br>
+                                        <span style="color: #888;">Population:</span> 8,900
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Patiala</td>
+                                <td>
+                                    <div style="padding: 0.2em 0;">
+                                        <strong>Rajpura</strong><br>
+                                        <span style="color: #888;">Water Level:</span> 5.9&nbsp;m<br>
+                                        <span style="color: #888;">Risk:</span>
+                                        <span
+                                            style="display: inline-block; background: #f6ad55; color: #fff; border-radius: 12px; padding: 0.1em 0.7em; font-weight: 600; font-size: 0.95em;">Medium</span><br>
+                                        <span style="color: #888;">Main Crop:</span> Cotton<br>
+                                        <span style="color: #888;">Crop Area:</span> 600 acres<br>
+                                        <span style="color: #888;">Population:</span> 6,300
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Grid 2: Total Districts Affected -->
+            <div class="grid-item metric-card total-districts">
+                <div class="metric-value" id="total-districts">-</div>
+                <div class="metric-label">Districts Affected</div>
+                <!-- A speed dial view showing pointer pointing to the total number of villages under water still in the process of drying up -->
+                <div class="speed-dial" id="villages-speed-dial"
+                    style="position: absolute; top: 10rem; right: 8rem; bottom: 1.5rem;">
+                    <div class="metric-value" id="total-villages">-</div>
+                    <div class="metric-label">Villages Affected</div>
+                    <button class="speed-dial-main" aria-label="Show villages under water">
+                        <span class="speed-dial-icon" style="display: inline-block; transition: transform 0.25s;">
+                            <!-- Simple pointer/needle icon (SVG) -->
+                            <svg width="64" height="64" viewBox="0 0 32 32">
+                                <circle cx="16" cy="16" r="14" fill="#f7fafc" stroke="#cbd5e1" stroke-width="2" />
+                                <line x1="16" y1="16" x2="16" y2="6" stroke="#e53e3e" stroke-width="3"
+                                    stroke-linecap="round" />
+                                <circle cx="16" cy="16" r="3" fill="#e53e3e" />
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="speed-dial-actions">
+                        <button class="speed-dial-action" style="--i:1" tabindex="0">
+                            <span class="speed-dial-action-label">Villages Under Water</span>
+                            <span id="villages-under-water" style="font-weight: bold; font-size: 1.2em;">-</span>
+                        </button>
+                        <button class="speed-dial-action" style="--i:2" tabindex="0">
+                            <span class="speed-dial-action-label">Drying Up</span>
+                            <span id="villages-drying-up" style="font-weight: bold; font-size: 1.2em;">-</span>
+                        </button>
+
+                    </div>
+                </div>
+                <script>
+                    // Speed dial open/close logic
+                    (function () {
+                        const speedDial = document.getElementById('villages-speed-dial');
+                        const mainBtn = speedDial.querySelector('.speed-dial-main');
+                        mainBtn.addEventListener('click', function () {
+                            speedDial.classList.toggle('open');
+                        });
+                        // Optional: close on click outside
+                        document.addEventListener('click', function (e) {
+                            if (!speedDial.contains(e.target)) {
+                                speedDial.classList.remove('open');
+                            }
+                        });
+                    })();
+
+                    // Example: update the values (replace with real data if available)
+                    // You can update these values from your JS logic as needed
+                    document.getElementById('villages-under-water').textContent = '-';
+                    document.getElementById('villages-drying-up').textContent = '-';
+                    // If you have the data, update as:
+                    // document.getElementById('villages-under-water').textContent = actualValue;
+                    // document.getElementById('villages-drying-up').textContent = actualValue;
+                </script>
+            </div>
+
+            <!-- Grid 3: Total Area Affected -->
+            <div class="grid-item metric-card total-area">
+                <div class="metric-value" id="total-area">-</div>
+                <div class="metric-label">Area Affected (km²)</div>
+            </div>
+
+            <!-- Grid 4: Total Population Affected -->
+            <div class="grid-item metric-card total-population">
+                <div class="metric-value" id="total-population">-</div>
+                <div class="metric-label">Population Affected</div>
+            </div>
+
+            <!-- Grid 5: Severity Distribution Chart -->
+            <div class="grid-item chart-container">
+                <h3 class="chart-title">Severity Distribution</h3>
+                <div class="bar-chart" id="severity-chart">
+                    <div class="bar" data-severity="high">
+                        <div class="bar-value">0</div>
+                        <div class="bar-label">High</div>
+                    </div>
+                    <div class="bar" data-severity="medium">
+                        <div class="bar-value">0</div>
+                        <div class="bar-label">Medium</div>
+                    </div>
+                    <div class="bar" data-severity="low">
+                        <div class="bar-value">0</div>
+                        <div class="bar-label">Low</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 6: Most Affected District -->
+            <div class="grid-item most-affected">
+                <h3>Most Affected District(Currently)</h3>
+                <div class="district-name" id="most-affected-name">-</div>
+                <div class="district-details">
+                    <div class="detail-item">
+                        <div class="detail-value" id="most-affected-area">-</div>
+                        <div class="detail-label">km²</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value" id="most-affected-population">-</div>
+                        <div class="detail-label">People</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <span class="severity-badge" id="most-affected-severity">-</span>
+                </div>
+            </div>
+            <!-- Grid 8: Scatter Plot -->
+            <div class="grid-item">
+                <h3 class="chart-title">Population vs Area Affected</h3>
+                <div class="scatter-plot" id="scatter-plot">
+                    <!-- Scatter points will be generated by JavaScript -->
+                </div>
+            </div>
+            <!-- Grid 7: Data Table -->
+            <div class="grid-item data-table">
+                <h3 class="table-title">District-wise Flood Data</h3>
+                <table id="data-table" role="table" aria-label="Flood data for all districts">
+                    <thead>
+                        <tr>
+                            <th>District</th>
+                            <th>Area Affected (km²)</th>
+                            <th>Population Affected</th>
+                            <th>Severity</th>
+                            <th>Coordinates</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,828 @@
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-bg: #2c3e50;
+            --text-light: #2c3e50;
+            --text-dark: #ecf0f1;
+            --border-color: #bdc3c7;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --light-bg: #34495e;
+            --dark-bg: #2c3e50;
+            --text-light: #ecf0f1;
+            --text-dark: #ecf0f1;
+            --border-color: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .filters-content {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .filter-group select {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: white;
+            color: var(--text-light);
+            min-width: 150px;
+        }
+
+        /* Main Dashboard */
+        .dashboard {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .grid-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .grid-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .grid-item:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .grid-item:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .grid-item:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .grid-item:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .grid-item:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        .grid-item:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+
+        .grid-item:nth-child(9) {
+            animation-delay: 0.9s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Map Container */
+        .map-container {
+            grid-column: 1;
+            grid-row: 1;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .map-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .svg-map {
+            width: 100%;
+            height: 350px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        /* Heatmap color scheme for districts */
+        .district {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            fill: #f0f0f0; /* Default light gray for no data */
+            stroke: #d0d0d0;
+            stroke-width: 1;
+        }
+
+        .district:hover {
+            stroke: #000;
+            stroke-width: 2;
+            filter: brightness(1.1);
+        }
+
+        /* High severity heatmap colors (red spectrum) */
+        .district.severity-high.intensity-1 { fill: #fff5f0; stroke: #fed7d7; }
+        .district.severity-high.intensity-2 { fill: #fed7d7; stroke: #feb2b2; }
+        .district.severity-high.intensity-3 { fill: #feb2b2; stroke: #fc8181; }
+        .district.severity-high.intensity-4 { fill: #fc8181; stroke: #f56565; }
+        .district.severity-high.intensity-5 { fill: #f56565; stroke: #e53e3e; }
+        .district.severity-high.intensity-6 { fill: #e53e3e; stroke: #c53030; }
+        .district.severity-high.intensity-7 { fill: #c53030; stroke: #9b2c2c; }
+        .district.severity-high.intensity-8 { fill: #9b2c2c; stroke: #742a2a; }
+        .district.severity-high.intensity-9 { fill: #742a2a; stroke: #553c3c; }
+
+        /* Medium severity heatmap colors (yellow-orange spectrum) */
+        .district.severity-medium.intensity-1 { fill: #fffaf0; stroke: #fef5e7; }
+        .district.severity-medium.intensity-2 { fill: #fef5e7; stroke: #fce4b4; }
+        .district.severity-medium.intensity-3 { fill: #fce4b4; stroke: #f6d55c; }
+        .district.severity-medium.intensity-4 { fill: #f6d55c; stroke: #ed8936; }
+        .district.severity-medium.intensity-5 { fill: #ed8936; stroke: #dd6b20; }
+        .district.severity-medium.intensity-6 { fill: #dd6b20; stroke: #c05621; }
+        .district.severity-medium.intensity-7 { fill: #c05621; stroke: #9c4221; }
+        .district.severity-medium.intensity-8 { fill: #9c4221; stroke: #7b341e; }
+        .district.severity-medium.intensity-9 { fill: #7b341e; stroke: #652b19; }
+
+        /* Low severity heatmap colors (green spectrum) */
+        .district.severity-low.intensity-1 { fill: #f0fff4; stroke: #c6f6d5; }
+        .district.severity-low.intensity-2 { fill: #c6f6d5; stroke: #9ae6b4; }
+        .district.severity-low.intensity-3 { fill: #9ae6b4; stroke: #68d391; }
+        .district.severity-low.intensity-4 { fill: #68d391; stroke: #48bb78; }
+        .district.severity-low.intensity-5 { fill: #48bb78; stroke: #38a169; }
+        .district.severity-low.intensity-6 { fill: #38a169; stroke: #2f855a; }
+        .district.severity-low.intensity-7 { fill: #2f855a; stroke: #276749; }
+        .district.severity-low.intensity-8 { fill: #276749; stroke: #22543d; }
+        .district.severity-low.intensity-9 { fill: #22543d; stroke: #1a202c; }
+
+        /* Fallback colors for basic severity levels */
+        .district.severity-high { fill: #e53e3e; stroke: #c53030; }
+        .district.severity-medium { fill: #ed8936; stroke: #dd6b20; }
+        .district.severity-low { fill: #38a169; stroke: #2f855a; }
+
+        /* Heatmap Legend Container */
+        .heatmap-legend-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        /* Heatmap Legend */
+        .heatmap-legend {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            font-size: 0.8rem;
+            max-width: 100%;
+        }
+
+        .heatmap-legend h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .legend-section {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-label {
+            font-weight: 600;
+            min-width: 80px;
+            font-size: 0.75rem;
+        }
+
+        .legend-colors {
+            display: flex;
+            gap: 2px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 12px;
+            border-radius: 2px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        /* Legend color mapping for high severity */
+        .legend-section:nth-child(1) .legend-color.intensity-1 { background: #fff5f0; }
+        .legend-section:nth-child(1) .legend-color.intensity-5 { background: #f56565; }
+        .legend-section:nth-child(1) .legend-color.intensity-9 { background: #742a2a; }
+
+        /* Legend color mapping for medium severity */
+        .legend-section:nth-child(2) .legend-color.intensity-1 { background: #fffaf0; }
+        .legend-section:nth-child(2) .legend-color.intensity-5 { background: #ed8936; }
+        .legend-section:nth-child(2) .legend-color.intensity-9 { background: #7b341e; }
+
+        /* Legend color mapping for low severity */
+        .legend-section:nth-child(3) .legend-color.intensity-1 { background: #f0fff4; }
+        .legend-section:nth-child(3) .legend-color.intensity-5 { background: #48bb78; }
+        .legend-section:nth-child(3) .legend-color.intensity-9 { background: #22543d; }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            max-width: 250px;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        /* Metric Cards */
+        .metric-card {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-card.total-districts .metric-value {
+            color: var(--primary-color);
+        }
+
+        .metric-card.total-area .metric-value {
+            color: var(--warning-color);
+        }
+
+        .metric-card.total-population .metric-value {
+            color: var(--danger-color);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            min-height: 200px;
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: end;
+            gap: 1rem;
+            height: 150px;
+            padding: 1rem 0;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--secondary-color), var(--primary-color));
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .bar:hover {
+            transform: scaleY(1.05);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Most Affected District */
+        .most-affected {
+            background: linear-gradient(135deg, var(--danger-color), #c0392b);
+            color: white;
+        }
+
+        .most-affected .district-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .most-affected .district-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .most-affected .detail-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .most-affected .detail-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .most-affected .detail-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Data Table */
+        .data-table {
+            grid-column: 1 / -1;
+            overflow-x: auto;
+        }
+
+        .table-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--light-bg);
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        tr:hover {
+            background: var(--light-bg);
+        }
+
+        .severity-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .severity-high {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .severity-medium {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .severity-low {
+            background: var(--success-color);
+            color: white;
+        }
+
+        /* Scatter Plot */
+        .scatter-plot {
+            position: relative;
+            height: 200px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #f8f9fa;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .scatter-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scatter-point:hover {
+            transform: scale(1.5);
+            z-index: 10;
+        }
+
+        .scatter-point.severity-high {
+            background: var(--danger-color);
+        }
+
+        .scatter-point.severity-medium {
+            background: var(--warning-color);
+        }
+
+        .scatter-point.severity-low {
+            background: var(--success-color);
+        }
+
+        .scatter-plot-x-axis-label {
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .scatter-plot-y-axis-label {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(50%);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Notes Section */
+        .notes-section {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .notes {
+            background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+            color: white;
+        }
+
+        .notes h3 {
+            margin-bottom: 1rem;
+        }
+
+        .notes ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .notes li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .notes li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .data-table {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filters-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group select {
+                min-width: auto;
+            }
+
+            .dashboard {
+                padding: 0 1rem;
+            }
+
+            .grid-item {
+                padding: 1rem;
+            }
+
+            /* Mobile legend adjustments */
+            .legend-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+
+            .legend-label {
+                min-width: auto;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        button:focus,
+        select:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
+        /* Speed Dial */
+        .speed-dial {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1.5rem;
+            z-index: 1200;
+        }
+
+        .speed-dial-main {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+            cursor: pointer;
+            font-size: 2rem;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            will-change: transform;
+        }
+        .speed-dial-main:active {
+            background: var(--primary-dark, #2c5282);
+            transform: scale(0.96);
+        }
+
+        .speed-dial-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            pointer-events: none;
+        }
+
+        .speed-dial.open .speed-dial-actions {
+            pointer-events: auto;
+        }
+
+        .speed-dial-action {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: var(--secondary-color, #f6ad55);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            transition:
+                opacity 0.25s cubic-bezier(.4,0,.2,1),
+                transform 0.25s cubic-bezier(.4,0,.2,1);
+            will-change: opacity, transform;
+            cursor: pointer;
+        }
+
+        .speed-dial.open .speed-dial-action {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Staggered animation for actions */
+        .speed-dial.open .speed-dial-action:nth-child(1) { transition-delay: 0.05s; }
+        .speed-dial.open .speed-dial-action:nth-child(2) { transition-delay: 0.10s; }
+        .speed-dial.open .speed-dial-action:nth-child(3) { transition-delay: 0.15s; }
+        .speed-dial.open .speed-dial-action:nth-child(4) { transition-delay: 0.20s; }
+        .speed-dial.open .speed-dial-action:nth-child(5) { transition-delay: 0.25s; }
+
+        .speed-dial-action:active {
+            background: var(--secondary-dark, #dd6b20);
+            transform: scale(0.92);
+        }
+
+        /* Optional: Tooltip for actions */
+        .speed-dial-action-label {
+            background: rgba(40,40,40,0.95);
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 0.3em 0.7em;
+            border-radius: 4px;
+            margin-right: 0.7em;
+            margin-bottom: 0;
+            opacity: 0;
+            transform: translateX(10px);
+            pointer-events: none;
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            white-space: nowrap;
+            transition: opacity 0.18s, transform 0.18s;
+        }
+        .speed-dial-action:hover .speed-dial-action-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Animate the main button icon (e.g., rotate plus to X) */
+        .speed-dial.open .speed-dial-main .speed-dial-icon {
+            transform: rotate(45deg);
+            transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+        }
+        .speed-dial-main .speed-dial-icon {
+            transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+        }
